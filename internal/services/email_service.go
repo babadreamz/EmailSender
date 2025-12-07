@@ -25,9 +25,6 @@ func NewEmailService(repo repositories.EmailRepository, rabbit *rabbitmq.RabbitC
 	}
 }
 func (service *emailService) SendEmail(request requests.EmailRequest) (responses.EmailResponse, error) {
-	if request.To == "blocked@example.com" {
-		return responses.EmailResponse{}, errors.NewBadRequest("blocked email")
-	}
 	emailEntity := mappers.ToEmailEntity(request)
 	emailEntity.Status = "PENDING"
 	savedEmail, err := service.emailRepository.Save(emailEntity)

@@ -2,6 +2,7 @@ package rabbitmq
 
 import (
 	"log"
+	"os"
 
 	amqp "github.com/rabbitmq/amqp091-go"
 )
@@ -12,7 +13,11 @@ type RabbitClient struct {
 }
 
 func Connect() (*RabbitClient, error) {
-	conn, err := amqp.Dial("amqp://guest:guest@localhost:5672/")
+	url := os.Getenv("RABBITMQ_URL")
+	if url == "" {
+		url = "amqp://guest:guest@localhost:5672/"
+	}
+	conn, err := amqp.Dial(url)
 	if err != nil {
 		return nil, err
 	}

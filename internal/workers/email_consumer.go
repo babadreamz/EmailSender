@@ -50,7 +50,6 @@ func StartEmailConsumer(rabbit *rabbitmq.RabbitClient, repo repositories.EmailRe
 					repo.UpdateStatus(emailId, "FAILED")
 					d.Ack(false)
 				}
-				//d.Nack(false, true) To retry
 			} else {
 				log.Printf("Email sent to %s", emailEntity.To)
 				repo.UpdateStatus(emailId, "SENT")
